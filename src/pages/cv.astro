@@ -1,0 +1,100 @@
+---
+import CvLayout from '../layouts/CvLayout.astro';
+import {
+  profile,
+  architecture,
+  skills,
+  experience,
+  projects,
+  education,
+  certifications
+} from '../data/cv';
+
+const visibleUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<CvLayout>
+  <header>
+    <h1>{profile.name}</h1>
+    <p class="subtitle">{profile.role}</p>
+    <p class="contact">
+      {profile.location} · {profile.phone} ·
+      <a href={`mailto:${profile.email}`}>{profile.email}</a> ·
+      <a href={profile.linkedin}>{visibleUrl(profile.linkedin)}</a> ·
+      <a href={profile.github}>{visibleUrl(profile.github)}</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Perfil</h2>
+    <p>{profile.summary}</p>
+  </section>
+
+  <section>
+    <h2>Experiencia profesional</h2>
+    {experience.map((e) => (
+      <div class="entry">
+        <div class="entry-head">
+          <h3>{e.role} — {e.company}</h3>
+          <span class="period">{e.period}</span>
+        </div>
+        <p class="meta">{e.location}</p>
+        <ul>
+          {e.bullets.map((b) => <li>{b}</li>)}
+        </ul>
+        {e.clients && <p class="clients"><strong>Clientes:</strong> {e.clients}</p>}
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <h2>Arquitectura</h2>
+    {architecture.map((a) => (
+      <p class="skill">
+        <strong>{a.title}:</strong> {a.description} ({a.links.map((l) => l.label).join(', ')})
+      </p>
+    ))}
+  </section>
+
+  <section>
+    <h2>Proyectos freelance</h2>
+    {projects.map((p) => (
+      <div class="entry project">
+        <div class="project-head">
+          <h3>{p.name}{p.private && <span class="private">(código privado)</span>}</h3>
+          <span class="stack">{p.stack}</span>
+        </div>
+        <p>{p.description}</p>
+        <p class="arch"><strong>Arquitectura:</strong> {p.architecture}</p>
+        {p.links.length > 0 && (
+          <p class="links">
+            {p.links.map((l, i) => (
+              <span>
+                {i > 0 && ' · '}
+                {l.label}: <a href={l.url}>{visibleUrl(l.url)}</a>
+              </span>
+            ))}
+          </p>
+        )}
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <h2>Stack técnico</h2>
+    {skills.map((s) => (
+      <p class="skill"><strong>{s.title}:</strong> {s.items.join(' · ')}</p>
+    ))}
+  </section>
+
+  <section>
+    <h2>Educación</h2>
+    {education.map((e) => (
+      <p><strong>{e.degree}</strong> — {e.school} ({e.period})</p>
+    ))}
+  </section>
+
+  <section>
+    <h2>Certificaciones</h2>
+    <p class="certs">{certifications.join(' · ')}</p>
+  </section>
+</CvLayout>

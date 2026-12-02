@@ -16,7 +16,7 @@ RUN corepack enable && pnpm install --frozen-lockfile
 
 COPY . .
 
-RUN node scripts/generate-cv-pdf.mjs && npx astro build
+RUN npx astro build && node scripts/generate-cv.mjs
 
 FROM nginx:alpine
 COPY --from=builder /app/dist /usr/share/nginx/html

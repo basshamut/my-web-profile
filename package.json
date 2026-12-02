@@ -4,9 +4,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/generate-cv-pdf.mjs && astro dev",
-    "start": "node scripts/generate-cv-pdf.mjs && astro dev",
-    "build": "node scripts/generate-cv-pdf.mjs && astro build",
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && node scripts/generate-cv.mjs",
+    "generate:cv": "node scripts/generate-cv.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

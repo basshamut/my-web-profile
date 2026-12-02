@@ -78,6 +78,30 @@ section:last-of-type { border-bottom: none; }
 .item:last-child { margin-bottom: 0; }
 .item p { margin-top: 0.4rem; }
 
+section[id], .item[id] { scroll-margin-top: 5rem; }
+
+.meta { font-size: 0.8rem; margin: 0.2rem 0 0.5rem; }
+.bullets { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.bullets li { margin: 0.25rem 0; }
+.clients { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.architecture { margin-top: 0.5rem; }
+.private-tag { margin-left: 0.5rem; font-size: 0.65rem; vertical-align: middle; }
+.stack { font-size: 0.78rem; }
+
+.arch-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 640px) { .arch-grid { grid-template-columns: 1fr 1fr; } }
+.arch-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+}
+.arch-card h3 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+.arch-card p { font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--muted); }
+.arch-links { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; font-family: var(--mono); font-size: 0.78rem; }
+.arch-links a { color: var(--muted); border-bottom-style: dashed; }
+.arch-links a:hover { color: var(--text); }
+
 .skills-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
 @media (min-width: 640px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
 .skill-block h3 { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; font-weight: 500; }

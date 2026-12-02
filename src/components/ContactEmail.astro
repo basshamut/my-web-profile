@@ -1,0 +1,18 @@
+---
+interface Props {
+  email: string;
+  label: string;
+  class?: string;
+  showEmail?: boolean;
+}
+
+const { email, label, class: className, showEmail = false } = Astro.props;
+const encoded = Buffer.from(email, 'utf8').toString('base64');
+---
+<a
+  class={className}
+  href="#"
+  data-email-b64={encoded}
+  data-email-text={showEmail ? '' : undefined}
+  aria-label={showEmail ? 'Correo electrónico' : label}
+>{label}</a>

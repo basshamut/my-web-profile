@@ -42,5 +42,22 @@ const origin = Astro.site?.origin ?? 'https://jesusfajardo.dev';
     <Header />
     <main><slot /></main>
     <Footer />
+    <script is:inline>
+      (function () {
+        const decode = (value) => {
+          try {
+            return atob(value);
+          } catch (e) {
+            return '';
+          }
+        };
+        document.querySelectorAll('[data-email-b64]').forEach((el) => {
+          const email = decode(el.getAttribute('data-email-b64') || '');
+          if (!email) return;
+          el.setAttribute('href', 'mailto:' + email);
+          if (el.hasAttribute('data-email-text')) el.textContent = email;
+        });
+      })();
+    </script>
   </body>
 </html>

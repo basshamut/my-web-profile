@@ -1,0 +1,66 @@
+---
+const { title = 'Jesús Fajardo — CV' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>{title}</title>
+    <style is:inline>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; background: #fff; color: #111; }
+      body {
+        font-family: Arial, Helvetica, "Segoe UI", Roboto, sans-serif;
+        font-size: 9.2pt;
+        line-height: 1.3;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      @page { size: A4; margin: 9mm 11mm; }
+      .cv { max-width: 190mm; margin: 0 auto; padding: 9mm 11mm; }
+      header { text-align: center; margin-bottom: 5pt; }
+      h1 { font-size: 17pt; line-height: 1.1; margin: 0 0 2pt; letter-spacing: -0.01em; }
+      .subtitle { font-size: 10pt; margin: 0 0 2pt; }
+      .contact { font-size: 8.3pt; color: #333; margin: 0; }
+      .contact a { color: #111; text-decoration: none; }
+      section { margin-top: 5pt; }
+      h2 {
+        font-size: 9.8pt;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 0 0 3pt;
+        padding-bottom: 1.5pt;
+        border-bottom: 0.6pt solid #999;
+      }
+      p { margin: 0 0 2pt; }
+      ul { margin: 0 0 2pt 11pt; padding: 0; }
+      li { margin: 0 0 1.4pt; }
+      a { color: #111; text-decoration: underline; text-decoration-color: #aaa; }
+      .entry { margin-bottom: 4pt; break-inside: avoid; }
+      .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+      .entry-head h3 { font-size: 9.6pt; margin: 0; }
+      .entry-head .period { font-size: 8.4pt; color: #333; white-space: nowrap; }
+      .meta { font-size: 8.3pt; color: #444; margin: 0 0 1.5pt; }
+      .clients { font-size: 8.4pt; color: #333; margin-top: 1.5pt; }
+      .project { break-inside: avoid; }
+      .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+      .project-head h3 { font-size: 9.5pt; margin: 0; }
+      .project-head .stack { font-size: 8.1pt; color: #333; text-align: right; }
+      .arch { color: #222; }
+      .links { font-size: 8pt; color: #222; margin-top: 1pt; }
+      .links a { text-decoration: none; }
+      .private { font-size: 7.6pt; color: #555; margin-left: 4pt; }
+      .skill { margin: 0 0 1.6pt; }
+      .skill strong { font-size: 8.8pt; }
+      .certs { margin: 0; }
+      @media print {
+        .cv { max-width: none; margin: 0; padding: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cv"><slot /></main>
+  </body>
+</html>
