@@ -111,7 +111,7 @@ export const experience: Experience[] = [
     id: 'exp-altia',
     company: 'Altia',
     role: 'Ingeniero de Software',
-    period: 'Jul 2025 — Actualidad',
+    period: 'Jul 2025 — Nov 2026',
     location: 'Barcelona',
     bullets: [
       'Desarrollo full-stack en microservicios (Java/Spring Boot, Node.js, Angular) con despliegue en Docker y Kubernetes mediante pipelines CI/CD.',
